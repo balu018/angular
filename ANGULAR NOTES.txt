@@ -1,0 +1,597 @@
+						ANGULAR NOTES
+						-------------
+
+
+why angular?
+------------
+fast loading 
+fast development
+angular provide a lots of features (validation library, routing,components bases structure)
+large community
+
+interpolation
+-------------
+concept is used to display the dynamic data
+{{}} is called the interpolation in angular
+display the data from TS to HTML file
+execute js code in html file
+
+limitations => (no loops,cant assign values,no incremental operator,cant create new data)
+
+
+angular cli=
+===========
+
+it is a tool used to develop the webapp using commands
+
+basically command line interface
+
+
+component
+=========
+
+component can be defined as the parts of a webpage or website like navbar , side bar, footer,main body
+
+how to create?
+-------------
+
+use the command like    ng generate component <component name> (or) ng g c <component name>
+
+** after creating the component it can be used using its selector name like " <app-login></app-login>"
+
+* to display the component into the main then we need to import the component into app.component.ts file and mention the selector name in that file at imports property list
+
+
+
+this selector name can be changed in login.component.ts file 
+
+function call on button press
+=============================
+
+create a button with attribute <button (click)="handle()"></button>  => this is called event binding
+
+make a function named handle in ts file in the class section thats it .
+
+note: if we want to call a function from another func then use this keyword to call the function
+
+
+data type defining
+==================
+
+angular uses typescript for the logics and in typescript we need to define the datatype first to avoid the errors
+
+ex:   let a:number=12;
+let b:any ="string"  => it takes any datatype like string , Boolean at any manipulation
+let c:number | string | Boolean =45    => it takes the number or string or Boolean datatype  only
+
+property: the variable in the class is called property like id,name etc , we cant use the variable declarations like const , var , let.
+
+
+variable: the variable at functions or loops are called variables we can use let ,const, var declarations 
+
+defining datatype for function parameters:
+-----------------------------------------
+sum(a:number,b:number){
+console.log(a+b);
+}
+
+* dont use the function keyword in typescript
+
+
+if else directives in html angular
+==================================
+if we want to use control flow in html tags then use @if directives and @else directives 
+ex:
+@if(condition){
+	<button></button>
+}
+@else{
+	<button></button>
+}
+then we can define the property in ts file and can be used to toggle the buttons
+
+refer control_flow folder in angulartraining folder to understand better
+
+
+styles and rules in angular
+==========================
+each component has style sheet defined in its folder respective 
+if we want to use more than one sheet for a component then define the rem sheets in the folder and link the sheet in the ts file with property as "styleUrls:link to the sheet"
+
+same way for global , like for global sheet it is styles.css file and this is linked in the angular.json folder as property name as : styles , same way we can define more style sheets and link in angular.json folder
+
+we can use internal and inline css and styles 
+
+
+switch statement
+================
+switch directives are released in angular 17 before that we use ngSwitch 
+we use @switch() directive for switch statement and @case() for checking case and @default{} for default condition
+
+example syntax:
+
+@switch(status) {
+  @case('success') {
+    <p style="color: green">Operation was successful!</p>
+  }
+  @case('error') {
+    <p style="color: red">Something went wrong.</p>
+  }
+  @default {
+    <p>Status unknown.</p>
+  }
+}
+
+
+
+previous versions:
+
+<div [ngSwitch]="expression">
+  <div *ngSwitchCase="'value1'">Case 1</div>
+  <div *ngSwitchCase="'value2'">Case 2</div>
+  <div *ngSwitchDefault>Default Case</div>
+</div>
+
+does we keep  ngswitch  in div always for older versions
+
+
+ChatGPT said:
+Great question!
+
+No — in older Angular versions (before Angular 17), you do not have to keep ngSwitch specifically in a <div>, but you must apply it to a single container element — which can be a <div>, <section>, <span>, or even a <ng-container>.
+
+
+
+for directive loop
+==================
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+events 
+=======
+
+
+
+
+
+
+
+
+
+
+
+signals
+=======
+signals are wrapper around a value that informs the respective consumers when the value changed.
+two types :
+1.writable
+2.computed
+
+>syntax:   count=signal(10)
+> while calling use as function like count() when we need to use the count 
+> for updating call the set() function to update else we will get error
+
+> whenever the value changes corresponding code will be informed that the value has been changed
+
+>  count = signal(23); // this is basic syntax and does not allow to set other dtype from declared dtype and also it is a writable signal means we can  modify the value
+
+> count = signale<number | string | boolean>(23); // through this syntax we can modify the value with other dtype including in the 3dtype
+
+> count:WritableSignal<number|boolean> =signal(90); // this also possible to set other dtype and note that for signal declaration it always expects arguments
+
+computed signals
+---------------
+these signals are read only signals i.e we can use only the values but we have an option to change the values in computed signals .
+>use computed() which takes call back function as argument and then we use it 
+>the one way to change the values of the computed signals is use the dependencies are writable signals whenever the signals changes the value then the computed values also chages
+
+ex:  comp=computed(()=>this.count());
+
+ex changing the values: x=signal(23)
+y=signal(34)
+z=computed(()=>this.y()+this.x())
+
+
+
+If computed signals are read-only, why use them at all when we have writable signals that can do everything — right?
+
+Let’s break it down like a top-level Angular architect would 👇
+
+🔍 First: What’s the Key Difference?
+Feature	WritableSignal<T>	Computed<T>
+Mutable	✅ Yes (.set())	❌ No (read-only)
+Derived from others	❌ Usually not	✅ Yes
+Tracks dependencies	❌ Manual or custom	✅ Automatic
+Auto re-computes	❌ No	✅ Yes
+
+
+
+✅ Summary
+Use WritableSignal when...	Use Computed when...
+You need to manually update	You derive value from other signals
+Input comes from user/API	It's just a formula of other data
+You need to write to it	You only want to read computed value
+
+
+FOR LOOP contextual variables
+============================
+these are the special variables you can use inside @for (Angular 17+) or *ngFor to access useful information during iteration.
+ex: $index,$first,$last,$odd,$even,$count
+
+EFFECT
+=======
+effect() is a reactive side-effect function introduced in Angular 16 as part of the Signal-based reactivity model.
+
+Think of it like an Angular version of a watcher:
+📢 It reacts automatically when signals used inside it change, and runs some code in response.
+📦 Importing Effect
+ts
+Copy
+Edit
+import { effect } from '@angular/core';
+🔹 Basic Example
+ts
+Copy
+Edit
+import { Component, signal, effect } from '@angular/core';
+
+@Component({
+  selector: 'app-demo',
+  template: `<button (click)="increment()">Add</button>`
+})
+export class DemoComponent {
+  counter = signal(0);
+
+  constructor() {
+    effect(() => {
+      console.log('Counter changed to:', this.counter());
+    });
+  }
+
+  increment() {
+    this.counter.update((c) => c + 1);
+  }
+}
+🔍 Explanation:
+counter is a signal
+
+effect() automatically tracks signals inside it
+
+Every time counter() changes, the effect runs again
+
+🔁 Why Use effect()?
+Because you want to run code automatically when something changes, like:
+
+Logging to console
+
+Making API calls
+
+Updating localStorage
+
+Emitting events or analytics
+
+Setting class or attribute imperatively
+
+⚙️ How It Works
+Angular tracks all signals you read inside effect()
+
+If any of them change → it re-runs the effect function
+
+It ensures no memory leaks and unsubscribes on destroy
+
+🟨 Tip:
+Use computed() when you need a new value
+Use effect() when you want to do something when values change
+
+
+
+DIRECTIVES
+===========
+🔰 1. What is a Directive in Angular?
+A directive is a class with a @Directive() decorator that can modify the structure or behavior of the DOM (HTML elements).
+
+Think of directives as instructions to the DOM elements on how to behave or display.
+
+🔍 2. Types of Directives
+There are three main types:
+
+Type	Purpose	Examples
+Component	A directive with a template	@Component({...})
+Structural Directive	Changes layout by adding/removing DOM	*ngIf, *ngFor, *ngSwitch
+Attribute Directive	Changes appearance or behavior	ngClass, ngStyle, custom ones
+
+🧱 3. Structural Directives (Start with *)
+✅ *ngIf
+html
+Copy
+Edit
+<div *ngIf="isLoggedIn">Welcome!</div>
+➡ Adds the <div> only if isLoggedIn is true.
+
+✅ *ngFor
+html
+Copy
+Edit
+<li *ngFor="let item of items; let i = index">
+  {{i}} - {{item}}
+</li>
+➡ Loops over items and renders the <li> for each.
+
+✅ *ngSwitch, *ngSwitchCase
+html
+Copy
+Edit
+<div [ngSwitch]="role">
+  <p *ngSwitchCase="'admin'">Admin View</p>
+  <p *ngSwitchCase="'user'">User View</p>
+  <p *ngSwitchDefault>Unknown Role</p>
+</div>
+➡ Conditional rendering with multiple options.
+
+🎨 4. Attribute Directives
+✅ ngClass
+html
+Copy
+Edit
+<p [ngClass]="{active: isActive}">Hello</p>
+➡ Adds the CSS class active if isActive = true.
+
+✅ ngStyle
+html
+Copy
+Edit
+<p [ngStyle]="{color: isRed ? 'red' : 'blue'}">Colorful Text</p>
+➡ Dynamically sets styles on elements.
+
+🛠️ 5. Custom Attribute Directive
+You can create your own!
+
+ts
+Copy
+Edit
+@Directive({
+  selector: '[appHighlight]'
+})
+export class HighlightDirective {
+  constructor(el: ElementRef) {
+    el.nativeElement.style.backgroundColor = 'yellow';
+  }
+}
+Use it like:
+
+html
+Copy
+Edit
+<p appHighlight>This will be highlighted</p>
+🔄 6. Lifecycle of a Directive
+Just like components, directives also have lifecycle hooks like:
+
+ngOnInit()
+
+ngOnChanges()
+
+ngOnDestroy()
+
+
+
+
+ROUTING:
+========
+✅ What is Routing in Angular?
+Routing lets you build a Single Page Application (SPA) where different views or components load dynamically without refreshing the entire page.
+
+Instead of navigating between multiple HTML pages, Angular routes components based on the URL path.
+
+steps:
+-----
+1. create components in the app/src
+2.open app.routes.ts then add the routes with an object {path:"link",component:define the class of the component} like this for all the components
+3.in app.component.ts import routeroutlet and routerlink 
+4.use routerlink for html elements instead of href
+
+
+FORMS
+=====
+form are use to take input from the user and submit to the backend 
+there are 2 types of forms 
+1.reactive forms => modern forms introduced for large datasets and to make scalable websites , these uses typescript functions to get the data and update
+> 2. template driven forms -> these are created using directives and are simple to use , if we have small no of fields then use this
+
+1) reactive form :
+------------------
+for using reactive forms import the module called reactiveFormModule 
+* define the prop in the ts file using the constructor called new formControl() 
+for the fields use [formControl]='property_name' to bind the property with the fields and for accessing the property use .value because the properties are objects so we need to access the value
+
+* for using the formGroup do the same and create new FormGroup({
+name:new formControl(),....})   for each property create a form control 
+
+bind the form group in form tag and bind the properties to input values using the formControlname='propertyname'
+
+
+FORM VALIDATION: REACTIVE FORMS:
+================================
+
+in the ts file import the Validator module and in the properties of the form  in the constrctor include an array of validators that we want to use like:
+
+
+export class FormsValidationComponent {
+  gameDetails=new FormGroup({
+    gameid:new FormControl('',[Validators.required,Validators.minLength(2)]), //if we want to do validation then do the following 
+    gameName:new FormControl('',[Validators.required,Validators.minLength(2),Validators.maxLength(30)]),
+    gameDuration:new FormControl('',[Validators.required])
+  });
+}
+
+* next inside the template create a span element with if condition checking that the corresponding property has error of corresponding validator then display the message 
+
+for ex:
+
+<span *ngIf="gameDetails.get('gameid')?.hasError('required') && gameDetails.get('gameid')?.touched" style="color: black;"> this is a required field</span><br>
+
+2) template driven forms 
+========================
+
+
+🧠 What Are Template-Driven Forms?
+Template-driven forms are a way of building and managing forms using HTML templates in Angular. Logic such as validations, data-binding, and form state is handled mostly in the HTML, and Angular takes care of wiring it all up behind the scenes.
+
+It is declarative and easy to use for simple to moderately complex forms.
+
+📦 Required Module
+To use template-driven forms:
+
+ts
+Copy
+Edit
+import { FormsModule } from '@angular/forms';
+Add it to your @NgModule imports in app.module.ts.
+
+🧱 Basic Building Blocks
+Feature	How It’s Used
+[(ngModel)]	Two-way data binding for input
+#form="ngForm"	Template reference to access form
+name	Required to register input in form
+required, minlength, etc.	HTML-based validation
+form.submitted, form.valid, etc.	Form state
+
+🧪 Basic Example
+html
+Copy
+Edit
+<form #userForm="ngForm" (ngSubmit)="submitForm(userForm)">
+  <input type="text" name="username" [(ngModel)]="username" required>
+  <span *ngIf="userForm.submitted && userForm.controls['username']?.invalid">Username is required</span>
+
+  <input type="email" name="email" [(ngModel)]="email" required>
+  <button type="submit">Submit</button>
+</form>
+✅ Component
+ts
+Copy
+Edit
+export class MyComponent {
+  username = '';
+  email = '';
+
+  submitForm(form: NgForm) {
+    console.log(form.value); // { username: ..., email: ... }
+  }
+}
+🔍 Key Concepts
+Concept	Description
+ngForm	Automatically added to form tag to manage it as a form
+[(ngModel)]	Binds the input field to a component property
+name attribute	Required for each ngModel to be tracked in the form
+#ref="ngModel"	Gives access to validation state of a control
+Validation	Done using HTML attributes (required, minlength, etc.)
+
+🛠 Common Validation Example
+html
+Copy
+Edit
+<input name="age" type="number" [(ngModel)]="age" required min="18" #ageRef="ngModel">
+<span *ngIf="ageRef.invalid && ageRef.touched">Must be 18 or older</span>
+🚫 When NOT to Use Template-Driven Forms
+If your form is very dynamic (generated from config/data).
+
+If you want fine-grained control over validation logic.
+
+If you're dealing with nested form groups or arrays.
+
+Then prefer Reactive Forms.
+
+✅ When to Use It
+Simple forms
+
+Login/signup forms
+
+Contact forms
+
+
+
+
+
+
+PASSING DATA FROM PARENT TO CHILD:
+==================================
+
+* create a property in parent ts file and create a child component 
+* call the child component using the selector and within the selector create a property or bind the property of the parent using [propertyname]="propertyname" 
+* use the property in the child component by importing the Input decarative and declare a field using the same name in child ts file and then use the property
+ex:
+@Input() name:string ='';  => child component ts file
+
+<p>{{name}}</p>    => child component html file
+
+<app-data-passing [name]="name"></app-data-passing>       => parent html file
+
+name="ba"      => parent ts file
+
+note: name should match from the parent to child
+
+
+
+
+PIPES
+=======
+
+Pipes are a special operator in Angular template expressions that allows you to transform data declaratively in your template. Pipes let you declare a transformation function once and then use that transformation across multiple templates. Angular pipes use the vertical bar character (|)
+
+Built-in Pipes
+--------------
+Angular includes a set of built-in pipes in the @angular/common package:
+
+Name	Description
+AsyncPipe	Read the value from a Promise or an RxJS Observable.
+CurrencyPipe	Transforms a number to a currency string, formatted according to locale rules.
+DatePipe	Formats a Date value according to locale rules.
+DecimalPipe	Transforms a number into a string with a decimal point, formatted according to locale rules.
+I18nPluralPipe	Maps a value to a string that pluralizes the value according to locale rules.
+I18nSelectPipe	Maps a key to a custom selector that returns a desired value.
+JsonPipe	Transforms an object to a string representation via JSON.stringify, intended for debugging.
+KeyValuePipe	Transforms Object or Map into an array of key value pairs.
+LowerCasePipe	Transforms text to all lower case.
+PercentPipe	Transforms a number to a percentage string, formatted according to locale rules.
+SlicePipe	Creates a new Array or String containing a subset (slice) of the elements.
+TitleCasePipe	Transforms text to title case.
+UpperCasePipe	Transforms text to all upper case.
+
+CUSTOM PIPES:
+============
+
+
+import { Pipe, PipeTransform } from '@angular/core';
+
+@Pipe({
+  name: 'custompipe'
+})
+export class CustompipePipe implements PipeTransform {
+
+  transform(value: string, ...args: unknown[]): string {
+    return value.split('').reverse().join('');
+  }
+
+}
+
+// each custom pipe should use @Pipe decorator with name and pure as properties by default all the pipes are pure means it should change only when the input change and if it is impure then the function is loaded every change cycle 
+//and also every pipe should have transform method that accepts input and arguments
+
+  
